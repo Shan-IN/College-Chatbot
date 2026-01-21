@@ -1,0 +1,173 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f0f0f0;
+  margin: 0;
+  padding: 0;
+}
+
+/* Chatbot Toggle Button */
+.chatbot-toggler {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #007bff;
+  color: white;
+  font-size: 24px;
+  padding: 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+  transition: background 0.3s ease-in-out, transform 0.2s ease;
+}
+
+.chatbot-toggler:hover {
+  background-color: #0056b3;
+  transform: scale(1.1);
+}
+
+/* Chatbot Main Container */
+.chatbot {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  width: 360px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  transform: translateY(20px);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+/* Show Chatbot when active */
+.chatbot.active {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Chat Header */
+.chat-header {
+  background-color: #007bff;
+  color: white;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: white;
+  cursor: pointer;
+  transition: color 0.2s ease-in-out;
+}
+
+.close-btn:hover {
+  color: #ff4d4d;
+}
+
+/* Chat Body */
+.chat-body {
+  height: 320px;
+  padding: 12px;
+  overflow-y: auto;
+  background-color: #f9f9f9;
+  display: flex;
+  flex-direction: column;
+  scrollbar-width: thin;
+  scrollbar-color: #aaa #f9f9f9;
+}
+
+.chat-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-body::-webkit-scrollbar-thumb {
+  background: #aaa;
+  border-radius: 10px;
+}
+
+/* Chat Footer */
+.chat-footer {
+  display: flex;
+  padding: 10px;
+  background-color: #fff;
+  border-top: 1px solid #ddd;
+}
+
+.chat-footer input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  font-size: 14px;
+  transition: border 0.3s ease-in-out;
+}
+
+.chat-footer input:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+.chat-footer button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  margin-left: 5px;
+  cursor: pointer;
+  border-radius: 20px;
+  font-size: 14px;
+  transition: background 0.3s ease-in-out;
+}
+
+.chat-footer button:hover {
+  background-color: #0056b3;
+}
+
+/* Messages */
+.message {
+  padding: 10px 14px;
+  margin: 5px 0;
+  border-radius: 18px;
+  max-width: 80%;
+  word-wrap: break-word;
+  font-size: 14px;
+}
+
+.bot {
+  background-color: #e9e9e9;
+  color: black;
+  align-self: flex-start;
+  text-align: left;
+  border-radius: 18px 18px 18px 5px;
+}
+
+.user {
+  background-color: #007bff;
+  color: white;
+  align-self: flex-end;
+  text-align: right;
+  border-radius: 18px 18px 5px 18px;
+}
+
+/* Make URLs in chatbot messages stand out */
+.message a {
+  color: #0056b3;
+  text-decoration: underline;
+}
+
+/* Mobile Responsive */
+@media (max-width: 400px) {
+  .chatbot {
+      width: 90%;
+      right: 5%;
+      bottom: 10px;
+  }
+}
